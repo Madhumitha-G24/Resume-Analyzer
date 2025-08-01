@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AI Resume Analyzer</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="resume" accept=".pdf" required>
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result-card">
+            <h2>🧠 Resume Analysis Result</h2>
+            <p><strong>✅ Best Matched Domain:</strong> {{ result.best_domain }}</p>
+            <p><strong>📊 Resume Score:</strong> {{ result.overall_score }} / 100</p>
+            <h3>🔍 Domain Matching Overview:</h3>
+            <ul>
+                {% for domain, score in result.domain_scores.items() %}
+                    <li><strong>{{ domain }}:</strong> {{ score }}% match</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
